@@ -172,6 +172,15 @@ There are multiple ways to work on the SeedSigner code with a dev image, and you
 
 In both cases `start.sh` runs `/mnt/data/seedsigner/src/main.py` when it exists (falling back to the embedded `/opt/src`), and uses a `venv`/`.venv` in the checkout if present — so once the code is under `/mnt/data/seedsigner`, the rest (controlling the app, tests, venvs) is identical.
 
+The handwritten seed reader needs its C library, `libhandwriting.so`. The device has no compiler: the image build cross-compiles it (package `seedsigner-handwriting`) into `/opt/src/seedsigner/helpers/handwriting/native/`. Copy it into the checkout once:
+
+```bash
+cp /opt/src/seedsigner/helpers/handwriting/native/libhandwriting.so \
+   /mnt/data/seedsigner/src/seedsigner/helpers/handwriting/native/
+```
+
+`rsync-to-seedsigner.sh` leaves it in place. If your branch changes `handwriting.c`, rebuild the image, or build the library with the image's toolchain: `make -C src/seedsigner/helpers/handwriting/native CC=<output>/host/bin/arm-buildroot-linux-gnueabihf-gcc` (`<output>`: the Buildroot output directory; the toolchain wrapper adds the board's CPU flags).
+
 #### Workflow A: clone on the device
 
 ```bash

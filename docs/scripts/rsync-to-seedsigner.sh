@@ -50,6 +50,9 @@ done
 # on-device (HEAD, config, refs) to display the current branch/tag/commit.
 # Include just those; the trailing '.git/**' exclude drops everything else
 # (objects, hooks, index, etc.). Order matters: rsync filters are first-match-wins.
+# The handwriting C library is excluded: a copy built on the host is for the
+# wrong CPU, and the device's copy (taken from /opt/src, see dev_workflow.md) is
+# kept.
 
 rsync -avz --delete \
     --exclude 'rsync-to-seedsigner.sh' \
@@ -68,6 +71,7 @@ rsync -avz --delete \
     --exclude '.venv/' \
     --exclude 'seedsigner-screenshots/' \
     --exclude 'coverage_html_report/' \
+    --exclude 'libhandwriting.so' \
     "$SCRIPT_DIR/" "$USER@$HOST:$DEST_DIR/"
 
 if [ -n "$RESTART" ]; then

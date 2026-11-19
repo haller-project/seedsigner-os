@@ -1,0 +1,7 @@
+config BR2_PACKAGE_SEEDSIGNER_HANDWRITING
+	bool "seedsigner-handwriting"
+	help
+	  C library of the SeedSigner handwritten seed reader (word
+	  network and dictionary decoding), built from the app sources in
+	  rootfs-overlay/opt and installed next to them. The reader does
+	  not run without it.
