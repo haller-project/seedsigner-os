@@ -2,8 +2,9 @@
 Read the synthetic pages of the regression bench of the app with the Python and the engine library of a
 SeedSigner OS image, under qemu user mode (no root rights, no device):
 
-    qemu-arm -cpu max -L ROOTFS ROOTFS/usr/bin/python3 -s read-bench.py APP [N]
+    qemu-arm -cpu CPU -L ROOTFS ROOTFS/usr/bin/python3 -s read-bench.py APP [N]
 
+CPU: the core of the board (arm1176 for pi0, cortex-a7 for pi2, max for pi02w and pi4).
 ROOTFS: the root file system of the image (extract-rootfs.py); APP: a checkout of the app at the commit of the
 image (its tests/ directory); N: the number of pages (all by default). Each reading is compared with
 tests/haller_internal/haller_reference.json of the app, with the signature of test_frozen_reference
