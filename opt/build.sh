@@ -130,6 +130,10 @@ write_version_json() {
 download_app_repo() {
   # remove previous opt seedsigner app repo code if it already exists
   rm -fr ${rootfs_overlay}/opt/
+
+  # --app-repo may be a local checkout under /opt (the ./opt directory of the host, e.g. /opt/app-src). It belongs
+  # to the host user, not to root in the container, and git refuses to clone it ("dubious ownership").
+  git config --global --add safe.directory '*'
   
   # Download SeedSigner from GitHub and put into rootfs
   
@@ -212,6 +216,11 @@ build_image() {
   
   if [ "${3}" != "skip-repo" ]; then
     download_app_repo
+  elif [ -f "${rootfs_overlay}/opt/l10n/requirements-l10n.txt" ]; then
+    # --skip-repo with a fresh checkout of the app in rootfs-overlay/opt: compile its translations and subset its
+    # fonts as download_app_repo does. A checkout already processed by an earlier build_image call (--all) has no
+    # l10n/ directory any more (delete_unnecessary_files) and is left as it is.
+    compile_translations_and_fonts
   fi
 
   # Both run unconditionally so --skip-repo builds get the same treatment. Order
@@ -241,6 +250,21 @@ build_image() {
   fi
   
   cd - > /dev/null # return to previous working directory quietly
+}
+
+give_files_back() {
+  # The container runs as root: the image, the download and ccache directories and the app copy it writes through
+  # the bind mounts would belong to root on the host, and a user without sudo could not delete them. Hand them to the
+  # owner of this script (the host user who cloned the repository). No effect outside a root container.
+  [ "$(id -u)" = 0 ] || return 0
+  local owner
+  owner=$(stat -c '%u:%g' "${cur_dir}/build.sh") || return 0
+  [ "${owner}" = "0:0" ] && return 0
+  for d in /images /buildroot_dl /root/.cache/ccache /root/.buildroot-ccache \
+           "${cur_dir}/rootfs-overlay/opt" "${cur_dir}/.translation-venv"; do
+    [ -e "${d}" ] && chown -R "${owner}" "${d}" 2>/dev/null
+  done
+  return 0
 }
 
 ###
@@ -325,6 +349,8 @@ if ! [ -z $NO_OP ]; then
   tail_endless
   exit 0
 fi
+
+trap give_files_back EXIT
 
 # Check for --no-clean argument to pass clean/no-clean to build_image function
 if [ -z $NOCLEAN ]; then
