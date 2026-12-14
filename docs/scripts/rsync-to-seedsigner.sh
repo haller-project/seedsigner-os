@@ -71,7 +71,7 @@ rsync -avz --delete \
     --exclude '.venv/' \
     --exclude 'seedsigner-screenshots/' \
     --exclude 'coverage_html_report/' \
-    --exclude 'libhandwriting.so' \
+    --exclude 'libhaller.so' \
     "$SCRIPT_DIR/" "$USER@$HOST:$DEST_DIR/"
 
 if [ -n "$RESTART" ]; then
