@@ -6,8 +6,10 @@ export FORCE_UNSAFE_CONFIGURE=1 # Allows buildroot/tar to run as root user in do
 # global variables
 cur_dir_name=${PWD##*/}
 cur_dir=$(pwd)
-seedsigner_app_repo="https://github.com/SeedSigner/seedsigner.git"
-seedsigner_app_repo_branch="dev"
+# This fork builds the SeedSigner app with the handwritten seed reader (Haller engine).
+# Official SeedSigner OS: https://github.com/SeedSigner/seedsigner.git, branch dev.
+seedsigner_app_repo="https://github.com/haller-project/seedsigner-haller.git"
+seedsigner_app_repo_branch="handwritten-seed"
 
 help()
 {
