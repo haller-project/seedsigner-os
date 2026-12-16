@@ -105,7 +105,7 @@ git clone --recursive -b haller-2 https://github.com/haller-project/seedsigner-o
 cd seedsigner-os
 export DOCKER_DEFAULT_PLATFORM=linux/amd64   # needed on ARM hosts (Apple Silicon); no effect on x86-64
 export BOARD_TYPE=pi0            # pi0, pi02w, pi2 or pi4 (table in docs/building.md)
-export APP_COMMIT=<hash>         # replace <hash> with the full commit hash of seedsigner-haller to build
+export APP_COMMIT=25dc74732bd26f5ae287f61b15efe089741a9cb2   # seedsigner-haller with Haller-2 (2026-12-16)
 SS_ARGS="--$BOARD_TYPE --app-commit-id=$APP_COMMIT" docker compose up --force-recreate --build
 docker compose down              # removes the stopped container and its build files (about 10 GB)
 ```
