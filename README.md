@@ -96,7 +96,8 @@ The fork sits on the official `main` branch (commit `c4cb767`) and changes four 
 The build is the official Docker build (Debian 12 container, Buildroot 2024.11.4); see [Building](docs/building.md)
 for the details and the Windows steps.
 
-- Time: one to several hours per board on a desktop machine (65 to 75 minutes for `pi0` on a 16-thread machine).
+- Work: Buildroot compiles the cross toolchain, the Linux kernel and every package from source, once per board: a long
+  build, which goes faster with more CPU cores.
 - Disk: about 12 GB per board during the build (10 GB of them in the build container), on the partition that holds the data of Docker (usually
   `/var/lib/docker`), and about 2 GB in the repository for the downloads and the compiler caches.
 
@@ -165,7 +166,7 @@ Expected results for the Haller-2 release:
 | `libhaller.so`, `pi0` | `c44a19690808c8cf688a3bda739950f29260918f8714b347a2f4a848af0d16ab` |
 | `libhaller.so` built by `tools/pi-zero/build.sh` of the app | `314d9986ad0389b0f63d49be56282ccc23953f676ce2bc7c2b2b8123cf3be548` |
 | `readelf -A`, `pi0` | `Tag_CPU_arch: v6KZ` and `Tag_FP_arch: VFPv2` |
-| `read-bench.py` | `45 of 45 pages read as the reference`, exit code 0 (6 minutes under `-cpu arm1176`) |
+| `read-bench.py` | `45 of 45 pages read as the reference`, exit code 0 (much slower under `-cpu arm1176` than on the device) |
 
 - `haller-2.bin` is the weights file of the app, copied unchanged.
 - `libhaller.so` is built by the GCC of Buildroot (13.3) for each board, so its bytes differ from the Raspberry Pi
