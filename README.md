@@ -166,7 +166,7 @@ Expected results for the Haller-2 release:
 | `libhaller.so`, `pi0` | `c44a19690808c8cf688a3bda739950f29260918f8714b347a2f4a848af0d16ab` |
 | `libhaller.so` built by `tools/pi-zero/build.sh` of the app | `314d9986ad0389b0f63d49be56282ccc23953f676ce2bc7c2b2b8123cf3be548` |
 | `readelf -A`, `pi0` | `Tag_CPU_arch: v6KZ` and `Tag_FP_arch: VFPv2` |
-| `read-bench.py` | `45 of 45 pages read as the reference`, exit code 0 (much slower under `-cpu arm1176` than on the device) |
+| `read-bench.py` | `45 of 45 pages read as the reference`, exit code 0 |
 
 - `haller-2.bin` is the weights file of the app, copied unchanged.
 - `libhaller.so` is built by the GCC of Buildroot (13.3) for each board, so its bytes differ from the Raspberry Pi
